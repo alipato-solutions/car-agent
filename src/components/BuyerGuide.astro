@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+const steps = [
+  { icon: 'chat', title: 'Start with your route', description: 'Tell Arik your city or province, your usual passengers, and where you park. A tight condo slot and a weekly trip with family can call for very different cars.' },
+  { icon: 'gauge', title: 'Set a peso budget', description: 'Share your total spending limit and what you can set aside each month for fuel, parking, and upkeep. Use the budget filter to start a shortlist.' },
+  { icon: 'car', title: 'Plan your viewing', description: 'Ask Arik to confirm the specific unit, its condition, and the meeting point before you travel. Bring your checklist and try the seats, controls, and luggage space.' },
+];
+---
+<section id="guide" class="guide">
+  <div class="wrap">
+    <p class="kicker"><i></i> BUYER’S GUIDE</p>
+    <h2>BUYING A CAR WITH ARIK</h2>
+    <div class="guide-grid">
+      {steps.map(step => <article>
+        <span class="guide-icon"><Icon name={step.icon} size={24}/></span>
+        <h3>{step.title}</h3>
+        <p>{step.description}</p>
+      </article>)}
+    </div>
+  </div>
+</section>

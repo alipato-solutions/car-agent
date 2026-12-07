@@ -2,3 +2,26 @@
 @media(max-width:800px){.wrap{width:91%}.head{gap:22px}.head nav{gap:20px}.hero-inner{padding-top:46px}.grid{gap:12px}.finder{padding:16px;gap:10px}.cardbody{padding:13px}.title h3{font-size:23px}.heroimage{background-position:58% center}}
 @media(max-width:640px){.head{height:65px;gap:12px}.brand{gap:7px}.brand svg{width:37px}.brand strong{font-size:18px}.brand small{font-size:7px;letter-spacing:1.9px}.contact{padding:9px 10px;font-size:12px}.contact svg{display:none}.mobile{display:grid;place-items:center;padding:4px;background:none;border:none}.head nav{display:none;height:auto;position:absolute;left:0;right:0;top:100%;background:#191a1c;border-bottom:1px solid #555}.head nav.open{display:grid;gap:0}.head nav a{padding:16px 5%}nav a.active:after{bottom:8px;left:5%}.heroimage{height:350px;background-position:62% center}.hero:after{background:linear-gradient(90deg,#0b0c0dbc,transparent 90%),linear-gradient(0deg,#101112 28%,transparent 63%)}.hero-inner{padding-top:35px}.kicker{font-size:10px;letter-spacing:1.7px}.pitch{margin-bottom:27px}.intro{font-size:14px}.finder{grid-template-columns:1fr 1fr;gap:13px}.finder label{font-size:11px}.collection{padding:34px 0}.grid{grid-template-columns:1fr}.cardbody{padding:18px}.title h3{font-size:28px}.about{grid-template-columns:1fr;padding-block:37px;gap:20px}.section-head{margin-bottom:18px}.count{font-size:12px}.desktop{display:none}.intro{max-width:310px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+
+.guide { padding-block: clamp(40px, 5vw, 76px); background: #eae8e4; color: #1d1e20; }
+.guide .kicker { color: #ae2729; }
+.guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 60px); margin-top: 32px; }
+.guide-grid article { border-top: 1px solid #b7b5b1; padding-top: 20px; }
+.guide-icon { display: inline-flex; color: #b7282b; }
+.guide-grid h3 { font-size: 28px; margin: 10px 0 6px; }
+.guide-grid p, .answers p { font-size: 16px; line-height: 1.65; margin: 0; }
+.guide-grid p { color: #474849; }
+.buyer-questions { padding-block: clamp(40px, 5vw, 76px); display: grid; grid-template-columns: 1fr 1.4fr; gap: 7%; }
+.answers details { border-top: 1px solid #434446; }
+.answers details:last-child { border-bottom: 1px solid #434446; }
+.answers summary { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-block: 19px; font-weight: 600; cursor: pointer; }
+.answers summary::-webkit-details-marker { display: none; }
+.answers summary span::after { content: '+'; color: #ef5558; font-size: 22px; }
+.answers details[open] summary span::after { content: '−'; }
+.answers p { padding-bottom: 20px; color: #bebec2; }
+footer { border-top: 1px solid #363638; }
+@media (max-width: 740px) {
+  .guide-grid, .buyer-questions { grid-template-columns: 1fr; gap: 24px; }
+  .head { gap: 12px; }
+  .head nav { gap: 12px; }
+}

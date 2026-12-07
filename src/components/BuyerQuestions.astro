@@ -1,0 +1,19 @@
+---
+const questions = [
+  ['Can I ask about a car outside the collection?', 'Yes. Include the make or body type you prefer, your peso budget, and your city or province in your inquiry so Arik can discuss options with you.'],
+  ['Are the listed cars ready for viewing?', 'These listings are examples. Ask Arik for current availability, recent photos of the actual unit, and a viewing location before making a trip.'],
+  ['What should I ask about a pre-owned car?', 'Ask for the mileage, service records, repair history, and any past flood damage. Discuss an independent inspection if you want a second opinion on its condition.'],
+];
+---
+<section class="wrap buyer-questions" id="questions">
+  <div>
+    <p class="kicker"><i></i> BEFORE YOU INQUIRE</p>
+    <h2>BUYER QUESTIONS</h2>
+  </div>
+  <div class="answers">
+    {questions.map(([question, answer]) => <details>
+      <summary>{question}<span aria-hidden="true"></span></summary>
+      <p>{answer}</p>
+    </details>)}
+  </div>
+</section>
