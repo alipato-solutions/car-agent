@@ -4,6 +4,7 @@ import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/dm-sans/latin-400.css';
 import '@fontsource/dm-sans/latin-600.css';
 import '../styles/site.css';
+import EnquiryForm from '../components/EnquiryForm.astro';
 import ContactSection from '../components/ContactSection.astro';
 import Icon from '../components/Icon.astro';
 import ShopByUse from '../components/ShopByUse.astro';
@@ -25,12 +26,11 @@ const budgets = [500000, 750000, 1000000, 1250000, 1500000, 1750000];
 <BuyerGuide/>
 <ShopByUse/>
 <ReleasedUnits/>
-<section id="about"><div class="wrap about"><div><p class="kicker"><i></i> ABOUT ARIK</p><h2>ONE AGENT.<br/>A PERSONAL APPROACH.</h2></div><div><p>I’m Arik E. Valenzona, a personal car agent based in the Philippines. Tell me what you drive today, what you’d like to change, and how much you’d like to spend. We can use that to narrow your search together.</p><button class="red" data-inquire><Icon name="chat"/>Talk to Arik</button></div></div></section><BuyerQuestions/><ContactSection/></main><footer><div class="wrap">Arik E. Valenzona <span>Personal Car Agent</span></div></footer>
+<section id="about"><div class="wrap about"><div><p class="kicker"><i></i> ABOUT ARIK</p><h2>ONE AGENT.<br/>A PERSONAL APPROACH.</h2></div><div><p>I’m Arik E. Valenzona, a personal car agent based in the Philippines. Tell me what you drive today, what you’d like to change, and how much you’d like to spend. We can use that to narrow your search together.</p><button class="red" data-inquire><Icon name="chat"/>Talk to Arik</button></div></div></section><BuyerQuestions/><ContactSection/><EnquiryForm/></main><footer><div class="wrap">Arik E. Valenzona <span>Personal Car Agent</span></div></footer>
 <dialog id="details"><button class="close" aria-label="Close vehicle details"><Icon name="close"/></button><img id="detail-img" alt=""/><div class="modalbody"><p class="kicker" id="detail-meta"></p><h2 id="detail-title"></h2><p id="detail-desc"></p><strong class="price" id="detail-price"></strong><p class="sample">Illustrative price in Philippine pesos. Confirm availability and specifications with Arik.</p><button class="red" id="ask"><Icon name="chat"/>Ask about this car</button></div></dialog>
-<dialog id="inquiry"><button class="close" aria-label="Close inquiry"><Icon name="close"/></button><div class="modalbody"><p class="kicker"><i></i> CONTACT ARIK</p><h2>YOUR CAR INQUIRY</h2><p>Prepare a message to share with Arik E. Valenzona through your preferred contact channel.</p><label for="message">Your message</label><textarea id="message" rows="5"></textarea><button class="red" id="copy">Copy inquiry</button><span role="status" id="status"></span></div></dialog>
 <script define:vars={{cars}}>
 const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
-const finder=one('#finder'),cards=all('.card'),detail=one('#details'),inquiry=one('#inquiry');let chosen='';
+const finder=one('#finder'),cards=all('.card'),detail=one('#details');let chosen='';
 const moreCars = one('#more-cars');
 const pageSize = 6;
 let visibleLimit = pageSize;
@@ -80,9 +80,42 @@ for (const button of all('[data-use-body]')) {
   });
 }
 for(const card of cards)card.onclick=()=>{const c=cars[Number(card.dataset.index)];chosen=c.year+' '+c.brand+' '+c.model;one('#detail-title').textContent=c.brand+' '+c.model;one('#detail-meta').textContent=c.year+' / '+c.body;one('#detail-img').src='/images/'+c.img+'.webp';one('#detail-img').alt=chosen;one('#detail-desc').textContent=c.desc;one('#detail-price').textContent=card.querySelector('.price').textContent;detail.showModal();};
-function contact(car=''){one('#message').value=car?'Hi Arik, I’m interested in the '+car+'. Could you share its availability and details?':'Hi Arik, I’d like your help finding a car. I’m based in [city or province], and my budget is ₱[amount].';one('#status').textContent='';inquiry.showModal();}
+const enquiryForm = one('#enquiry-form');
+const feedback = enquiryForm.querySelector('.feedback');
+let submissionId = null;
+function contact(car = '') {
+  enquiryForm.elements.vehicle.value = car || 'General enquiry';
+  submissionId = null;
+  feedback.textContent = '';
+  one('#enquiry').scrollIntoView();
+  enquiryForm.elements.name.focus({preventScroll:true});
+}
+enquiryForm.addEventListener('input', () => { submissionId = null; feedback.textContent = ''; });
+enquiryForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const submit = enquiryForm.querySelector('[type=submit]');
+  if (submit.disabled) return;
+  submissionId ??= crypto.randomUUID();
+  const payload = {...Object.fromEntries(new FormData(enquiryForm)), id:submissionId};
+  const controls = Array.from(enquiryForm.elements);
+  controls.forEach(control => control.disabled = true);
+  feedback.textContent = 'Sending your enquiry…';
+  try {
+    const response = await fetch('/api/enquiries', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok || result.reference !== submissionId) throw new Error(result.error || 'Please try again.');
+    enquiryForm.reset();
+    feedback.textContent = 'Thank you. Your enquiry has been received. Reference ' + submissionId.slice(0,8).toUpperCase() + '.';
+    submissionId = null;
+  } catch {
+    feedback.textContent = 'We could not confirm your enquiry. Your details are still here. Please try again.';
+  } finally {
+    controls.forEach(control => control.disabled = false);
+  }
+});
 all('[data-inquire]').forEach(b=>b.onclick=()=>contact());one('#ask').onclick=()=>{detail.close();contact(chosen);};all('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());all('dialog').forEach(d=>d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
-one('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(one('#message').value);one('#status').textContent='Inquiry copied.';}catch{one('#message').select();one('#status').textContent='Select Copy to copy your inquiry.';}};
 const menu=one('.mobile');menu.onclick=()=>{const open=one('nav').classList.toggle('open');menu.setAttribute('aria-expanded',String(open));};all('nav a').forEach(a=>a.onclick=()=>{one('nav').classList.remove('open');menu.setAttribute('aria-expanded','false');});
 const sections=[one('.hero'),one('#collection'),one('#guide'),one('#releases'),one('#about')];function setActive(){let i=0;sections.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.45)i=k;});all('nav a').forEach((a,k)=>a.classList.toggle('active',k===i));}addEventListener('scroll',setActive,{passive:true});setActive();
 </script></body></html>
