@@ -1,0 +1,32 @@
+---
+const choices = [
+  { title: 'City commutes', text: 'For weekday traffic and condo parking, start with a sedan and check its turning space on your usual route.', body: 'Sedan', label: 'Explore sedans', image: 'toyota-vios' },
+  { title: 'Family trips', text: 'For school runs and trips to the province, try an MPV with everyone aboard and leave room for the bags.', body: 'MPV', label: 'Explore MPVs', image: 'mitsubishi-xpander' },
+  { title: 'Work and hauling', text: 'For tools, supplies or weekend gear, compare a pickup’s bed size with the longest item you carry.', body: 'Pickup', label: 'Explore pickups', image: 'ford-ranger' },
+];
+---
+<section class="wrap use-section" id="shop-by-use" aria-labelledby="use-title">
+  <h2 id="use-title">SHOP BY USE</h2>
+  <div class="choices">
+    {choices.map(choice => <article>
+      <img src={`/images/${choice.image}.webp`} alt="" loading="lazy" width="960" height="480"/>
+      <div>
+        <h3>{choice.title}</h3>
+        <p>{choice.text}</p>
+        <button type="button" data-use-body={choice.body}>{choice.label}</button>
+      </div>
+    </article>)}
+  </div>
+</section>
+<style>
+  .use-section { padding-block: clamp(38px, 5vw, 70px); }
+  .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 24px; }
+  article { background: #1b1c1e; border-top: 2px solid var(--red); }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 2.7; object-fit: cover; }
+  article div { padding: 20px; }
+  h3 { font-size: 28px; }
+  p { color: #c6c6c9; line-height: 1.6; }
+  button { font-weight: 600; padding: 7px 0; background: transparent; border: 0; border-bottom: 1px solid var(--red); }
+  button:hover { color: #ff817d; }
+  @media (max-width: 700px) { .choices { grid-template-columns: 1fr; } }
+</style>
