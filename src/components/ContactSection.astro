@@ -1,0 +1,42 @@
+<section id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <p class="kicker"><i></i> GET IN TOUCH</p>
+    <h2 id="contact-title">CONTACT ARIK</h2>
+    <p class="note">Sample contact details for this preview. Confirm a meeting point with Arik before visiting.</p>
+    <div class="channels">
+      <div>
+        <h3>Phone &amp; email</h3>
+        <p>+63 9XX XXX 0123</p>
+        <p>arik@example.com</p>
+        <button class="text-link" data-inquire>Prepare an inquiry</button>
+      </div>
+      <div>
+        <h3>Viewing location</h3>
+        <p>Paco, Manila</p>
+        <p>Metro Manila, Philippines</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Paco%2C+Manila%2C+Philippines" target="_blank" rel="noopener noreferrer">View area on map</a>
+      </div>
+      <div>
+        <h3>Social media</h3>
+        <p>Sample handle · @DriveWithArik</p>
+        <p>Explore the platforms</p>
+        <div class="social">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  section { background: #1a1b1d; border-top: 1px solid #363638; padding-block: clamp(40px, 5vw, 72px); }
+  .note, .channels p { color: #c6c6c9; line-height: 1.55; }
+  .channels { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; margin-top: 30px; }
+  .channels > div { border-top: 1px solid #515154; padding-top: 18px; }
+  h3 { font-size: 27px; margin-bottom: 10px; }
+  .channels p { margin: 3px 0; }
+  .social { display: flex; flex-wrap: wrap; gap: 14px; }
+  a, .text-link { display: inline-block; margin-top: 14px; padding: 0 0 4px; border: 0; border-bottom: 1px solid var(--red); background: transparent; font-weight: 600; font-size: 14px; }
+  @media (max-width: 700px) { .channels { grid-template-columns: 1fr; } }
+</style>

@@ -4,6 +4,7 @@ import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/dm-sans/latin-400.css';
 import '@fontsource/dm-sans/latin-600.css';
 import '../styles/site.css';
+import ContactSection from '../components/ContactSection.astro';
 import Icon from '../components/Icon.astro';
 import ShopByUse from '../components/ShopByUse.astro';
 import ReleasedUnits from '../components/ReleasedUnits.astro';
@@ -13,25 +14,63 @@ import { cars } from '../data/cars';
 const pesos = new Intl.NumberFormat('en-PH', {style: 'currency', currency: 'PHP', maximumFractionDigits: 0});
 const makes = [...new Set(cars.map(car => car.brand))].sort();
 const bodyTypes = [...new Set(cars.map(car => car.body))].sort();
-const budgets = [600000, 1000000, 1500000, 3500000, 5500000];
+const budgets = [500000, 750000, 1000000, 1250000, 1500000, 1750000];
 ---
 <!doctype html><html lang="en-PH"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#101112"/><meta name="description" content="Explore a personal selection of cars with Arik E. Valenzona, your car agent in the Philippines."/><title>Arik E. Valenzona | Personal Car Agent</title></head>
 <body id="home"><header><div class="wrap head"><a href="#home" class="brand" aria-label="Arik E. Valenzona home"><svg aria-hidden="true" viewBox="0 0 60 37" width="53"><path fill="#ef373a" d="M0 34 23 3h10l5 23L54 3h7L39 34H29l-4-22-9 13h8l1.5 6H12l-2 3Z"/></svg><span><strong>ARIK E. VALENZONA</strong><small>PERSONAL CAR AGENT</small></span></a>
-<nav id="nav"><a class="active" href="#home">Home</a><a href="#collection">Vehicles</a><a href="#guide">Buyer’s Guide</a><a href="#releases">Releases</a><a href="#about">About Arik</a></nav><button class="red contact" data-inquire><Icon name="chat"/>Contact Arik</button><button class="mobile" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><Icon name="menu"/></button></div></header>
+<nav id="nav"><a class="active" href="#home">Home</a><a href="#collection">Vehicles</a><a href="#guide">Buyer’s Guide</a><a href="#releases">Releases</a><a href="#about">About Arik</a></nav><a class="red contact" href="#contact"><Icon name="chat"/>Contact Arik</a><button class="mobile" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><Icon name="menu"/></button></div></header>
 <main><section class="hero"><div class="heroimage"></div><div class="wrap hero-inner"><div class="pitch"><p class="kicker"><i></i> YOUR CAR AGENT IN THE PHILIPPINES</p><h1>FIND YOUR<br/><em>NEXT DRIVE.</em></h1><p class="intro">I’m Arik E. Valenzona. Let’s find the right car for<br class="desktop"/> your lifestyle, your needs, and your budget.</p></div>
 <form id="finder" class="finder"><label>Make<select name="make"><option value="">All makes</option>{makes.map(make => <option>{make}</option>)}</select></label><label>Body type<select name="body"><option value="">All body types</option>{bodyTypes.map(body => <option>{body}</option>)}</select></label><label>Budget<select name="budget"><option value="">Any budget</option>{budgets.map(budget => <option value={budget}>Up to {pesos.format(budget)}</option>)}</select></label><button class="red"><Icon name="search"/>Find a Car</button></form></div></section>
-<section id="collection" class="collection wrap"><div class="section-head"><div><p class="kicker"><i></i> THE COLLECTION</p><h2 id="vehicles-heading" tabindex="-1">FEATURED VEHICLES</h2></div><span class="count" aria-live="polite">{String(cars.length).padStart(2, '0')} vehicles</span></div><button type="button" id="reset" hidden>Clear filters ×</button><div class="grid">{cars.map((c,i)=><button class="card" data-index={i} data-brand={c.brand} data-body={c.body} data-price={c.price} aria-label={'View '+c.year+' '+c.brand+' '+c.model}><div class="photo"><img src={'/images/'+c.img+'.webp'} alt={c.brand+' '+c.model}/><span class="year">{c.year}</span></div><div class="cardbody"><div class="title"><h3>{c.brand} {c.model}</h3><span class="round"><Icon name="arrow" size={16}/></span></div><div class="specs"><span><Icon name="car" size={16}/>{c.body}</span><span><Icon name="gear" size={15}/>Automatic</span></div><strong class="price">{pesos.format(c.price)}</strong></div></button>)}</div><p id="empty" hidden>No vehicles match these filters. Try a different make, body type, or budget.</p><p class="sample">Illustrative listings. Prices are in Philippine pesos (PHP). Ask Arik about current availability.</p></section>
+<section id="collection" class="collection wrap"><div class="section-head"><div><p class="kicker"><i></i> THE COLLECTION</p><h2 id="vehicles-heading" tabindex="-1">VEHICLE LISTINGS</h2></div><span class="count" aria-live="polite">{String(cars.length).padStart(2, '0')} vehicles</span></div><button type="button" id="reset" hidden>Clear filters ×</button><div class="grid">{cars.map((c,i)=><button class="card" data-index={i} data-brand={c.brand} data-body={c.body} data-price={c.price} aria-label={'View '+c.year+' '+c.brand+' '+c.model}><div class="photo"><img loading={i < 3 ? "eager" : "lazy"} src={'/images/'+c.img+'.webp'} alt={c.brand+' '+c.model}/><span class="year">{c.year}</span></div><div class="cardbody"><div class="title"><h3>{c.brand} {c.model}</h3><span class="round"><Icon name="arrow" size={16}/></span></div><div class="specs"><span><Icon name="car" size={16}/>{c.body}</span><span><Icon name="gear" size={15}/>{c.transmission}</span></div><strong class="price">{pesos.format(c.price)}</strong></div></button>)}</div><button type="button" class="more-cars" id="more-cars" hidden>Show more vehicles</button><p id="empty" hidden>No vehicles match these filters. Try a different make, body type, or budget.</p><p class="sample">Illustrative listings. Prices are in Philippine pesos (PHP). Ask Arik about current availability.</p></section>
 <BuyerGuide/>
 <ShopByUse/>
 <ReleasedUnits/>
-<section id="about"><div class="wrap about"><div><p class="kicker"><i></i> ABOUT ARIK</p><h2>ONE AGENT.<br/>A PERSONAL APPROACH.</h2></div><div><p>I’m Arik E. Valenzona, a personal car agent based in the Philippines. Tell me what you drive today, what you’d like to change, and how much you’d like to spend. We can use that to narrow your search together.</p><button class="red" data-inquire><Icon name="chat"/>Talk to Arik</button></div></div></section><BuyerQuestions/></main><footer><div class="wrap">Arik E. Valenzona <span>Personal Car Agent</span></div></footer>
+<section id="about"><div class="wrap about"><div><p class="kicker"><i></i> ABOUT ARIK</p><h2>ONE AGENT.<br/>A PERSONAL APPROACH.</h2></div><div><p>I’m Arik E. Valenzona, a personal car agent based in the Philippines. Tell me what you drive today, what you’d like to change, and how much you’d like to spend. We can use that to narrow your search together.</p><button class="red" data-inquire><Icon name="chat"/>Talk to Arik</button></div></div></section><BuyerQuestions/><ContactSection/></main><footer><div class="wrap">Arik E. Valenzona <span>Personal Car Agent</span></div></footer>
 <dialog id="details"><button class="close" aria-label="Close vehicle details"><Icon name="close"/></button><img id="detail-img" alt=""/><div class="modalbody"><p class="kicker" id="detail-meta"></p><h2 id="detail-title"></h2><p id="detail-desc"></p><strong class="price" id="detail-price"></strong><p class="sample">Illustrative price in Philippine pesos. Confirm availability and specifications with Arik.</p><button class="red" id="ask"><Icon name="chat"/>Ask about this car</button></div></dialog>
 <dialog id="inquiry"><button class="close" aria-label="Close inquiry"><Icon name="close"/></button><div class="modalbody"><p class="kicker"><i></i> CONTACT ARIK</p><h2>YOUR CAR INQUIRY</h2><p>Prepare a message to share with Arik E. Valenzona through your preferred contact channel.</p><label for="message">Your message</label><textarea id="message" rows="5"></textarea><button class="red" id="copy">Copy inquiry</button><span role="status" id="status"></span></div></dialog>
 <script define:vars={{cars}}>
 const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const finder=one('#finder'),cards=all('.card'),detail=one('#details'),inquiry=one('#inquiry');let chosen='';
-function filter(){const f=new FormData(finder);let n=0;for(const c of cards){const d=c.dataset;c.hidden=!!((f.get('make')&&f.get('make')!==d.brand)||(f.get('body')&&f.get('body')!==d.body)||(f.get('budget')&&Number(d.price)>Number(f.get('budget'))));if(!c.hidden)n++;}one('.count').textContent=String(n).padStart(2,'0')+' vehicle'+(n===1?'':'s');one('#empty').hidden=!!n;one('#reset').hidden=![...f.values()].some(Boolean);}
-finder.onsubmit=e=>{e.preventDefault();filter();one('#collection').scrollIntoView();};one('#reset').onclick=()=>{finder.reset();filter();};
+const moreCars = one('#more-cars');
+const pageSize = 6;
+let visibleLimit = pageSize;
+function filter() {
+  const criteria = new FormData(finder);
+  const make = criteria.get('make');
+  const body = criteria.get('body');
+  const budget = Number(criteria.get('budget'));
+  let matches = 0;
+  for (const card of cards) {
+    const car = card.dataset;
+    const match = (!make || make === car.brand) && (!body || body === car.body) && (!budget || Number(car.price) <= budget);
+    if (match) matches++;
+    card.hidden = !match || matches > visibleLimit;
+  }
+  const shown = Math.min(matches, visibleLimit);
+  one('.count').textContent = shown + ' of ' + matches + (matches === 1 ? ' vehicle' : ' vehicles');
+  moreCars.hidden = shown >= matches;
+  moreCars.textContent = 'Show ' + Math.min(pageSize, matches - shown) + ' more vehicles';
+  one('#empty').hidden = matches > 0;
+  one('#reset').hidden = !(make || body || budget);
+}
+finder.onsubmit = event => {
+  event.preventDefault();
+  visibleLimit = pageSize;
+  filter();
+  one('#collection').scrollIntoView();
+};
+one('#reset').onclick = () => {
+  finder.reset();
+  visibleLimit = pageSize;
+  filter();
+};
+moreCars.onclick = () => {
+  const previous = new Set(cards.filter(card => !card.hidden));
+  visibleLimit += pageSize;
+  filter();
+  cards.find(card => !card.hidden && !previous.has(card))?.focus();
+};
+filter();
 for (const button of all('[data-use-body]')) {
   button.addEventListener('click', () => {
     finder.reset();

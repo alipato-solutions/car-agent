@@ -30,3 +30,5 @@ footer { border-top: 1px solid #363638; }
   .head nav { order: 3; width: 100%; justify-content: space-between; height: 44px; }
   nav a.active:after { bottom: 4px; }
 }
+.more-cars { display: block; margin: 24px auto 0; padding: 11px 20px; background: transparent; border: 1px solid #747477; border-radius: 3px; font-weight: 600; }
+.more-cars:hover { border-color: var(--red); }
