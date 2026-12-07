@@ -25,3 +25,8 @@ footer { border-top: 1px solid #363638; }
   .head { gap: 12px; }
   .head nav { gap: 12px; }
 }
+@media (min-width: 641px) and (max-width: 960px) {
+  .head { flex-wrap: wrap; height: auto; gap: 0; padding-top: 14px; }
+  .head nav { order: 3; width: 100%; justify-content: space-between; height: 44px; }
+  nav a.active:after { bottom: 4px; }
+}
